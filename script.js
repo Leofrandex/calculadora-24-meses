@@ -209,7 +209,7 @@ function calculate() {
 
   // CÁLCULO FRANCÉS (Cuota nivelada / Amortización con Interés Compuesto sobre Saldo)
   // Formula: P * (i * (1+i)^n) / ((1+i)^n - 1)
-  const cuotaMensual = montoFinanciar * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+  const cuotaMensual = Math.ceil(montoFinanciar * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1));
   const totalPagar   = state.inicial + (cuotaMensual * n);
 
   if (outMontoFinanciar) animValue(outMontoFinanciar, formatCurrency(montoFinanciar));
@@ -295,7 +295,7 @@ function sendWhatsapp() {
       const montoFinanciar = state.precioEquipo - state.inicial;
       const i = TASA_MENSUAL;
       const n = state.plazo;
-      const cuotaVal = montoFinanciar * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+      const cuotaVal = Math.ceil(montoFinanciar * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1));
       cuota = formatCurrency(cuotaVal);
   }
 
@@ -367,7 +367,7 @@ async function generatePlanVentas(event) {
   const montoFinanciar = state.precioEquipo ? (state.precioEquipo - state.inicial) : 0;
   const i = TASA_MENSUAL;
   const n = state.plazo || 1;
-  const cuotaMensual = montoFinanciar > 0 ? (montoFinanciar / n) + (montoFinanciar * i) : 0;
+  const cuotaMensual = montoFinanciar > 0 ? Math.ceil((montoFinanciar * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1))) : 0;
   const totalPagar = state.inicial !== null ? (state.inicial + (cuotaMensual * n)) : 0;
   const minInicial = state.precioEquipo ? (state.precioEquipo * MIN_INICIAL_PCT) : 0;
 
