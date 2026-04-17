@@ -449,7 +449,7 @@ input[type="number"].input-error {
 /* Results */
 .results-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
