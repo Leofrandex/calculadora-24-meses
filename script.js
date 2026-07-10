@@ -202,7 +202,8 @@ function calculate() {
   }
 
   const montoFinanciar = precio - state.inicial;
-  const inicialFlat    = state.inicial;
+  const comisionFlat   = montoFinanciar * 0.03;
+  const inicialFlat    = state.inicial + comisionFlat;
   
   const i = TASA_MENSUAL;
   const n = plazo;
@@ -366,6 +367,7 @@ async function generatePlanVentas(event) {
   };
   
   const montoFinanciar = state.precioEquipo ? (state.precioEquipo - state.inicial) : 0;
+  const comisionFlat = montoFinanciar * 0.03;
   const i = TASA_MENSUAL;
   const n = state.plazo || 1;
   const cuotaMensual = montoFinanciar > 0 ? Math.ceil((montoFinanciar * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1))) : 0;
@@ -383,8 +385,8 @@ async function generatePlanVentas(event) {
     },
     output: {
       montoFinanciar: parseFloat(montoFinanciar.toFixed(2)),
-      comisionFlat: 0,
-      inicialFlat: parseFloat(state.inicial.toFixed(2)),
+      comisionFlat: parseFloat(comisionFlat.toFixed(2)),
+      inicialFlat: parseFloat((state.inicial + comisionFlat).toFixed(2)),
       cuotaMensual: parseFloat(cuotaMensual.toFixed(2)),
       totalPagar: parseFloat(totalPagar.toFixed(2)),
       plazosDisponibles: plazosDisponibles,
